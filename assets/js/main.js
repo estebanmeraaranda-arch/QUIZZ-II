@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(d8d1e9 );
+scene.background = new THREE.Color(0x222222);
 
 const camera = new THREE.PerspectiveCamera(
   75,
@@ -18,7 +18,7 @@ document.body.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 
-// ----- GEOMETRÍA DEL TORUS -----
+// geometria del torus
 const geometry = new THREE.TorusGeometry(1, 0.4, 16, 100);
 
 // ----- 1. MATERIAL PLANO -----
@@ -31,7 +31,7 @@ scene.add(torusFlat);
 
 // ----- 2. MATERIAL CON TEXTURA DIFUSA -----
 const textureLoader = new THREE.TextureLoader();
-const diffuseTexture = textureLoader.load('./assets/img/marmol.jpg'); // cambia por madera, lava, etc.
+const diffuseTexture = textureLoader.load('./assets/img/img1.jpg'); 
 const torusDiffuse = new THREE.Mesh(
   geometry,
   new THREE.MeshStandardMaterial({ map: diffuseTexture })
@@ -40,11 +40,11 @@ torusDiffuse.position.x = 0;
 scene.add(torusDiffuse);
 
 // ----- 3. MATERIAL CON RELIEVE (normal map) -----
-const normalTexture = textureLoader.load('./assets/img/normalMap.png'); // textura en escala de grises o mapa normal
+const normalTexture = textureLoader.load('./assets/img/img2.jpg'); // textura en escala de grises o mapa normal
 const torusNormal = new THREE.Mesh(
   geometry,
   new THREE.MeshStandardMaterial({
-    map: diffuseTexture,
+    map: diffuseTexture2,
     normalMap: normalTexture, // aquí simula rugosidad
     roughness: 0.8,
     metalness: 0.2,
