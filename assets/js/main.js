@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x222222);
+scene.background = new THREE.Color(0xD8BFD8);
 
 const camera = new THREE.PerspectiveCamera(
   75,
@@ -21,15 +21,15 @@ const controls = new OrbitControls(camera, renderer.domElement);
 // geometria del torus
 const geometry = new THREE.TorusGeometry(1, 0.4, 16, 100);
 
-// ----- 1. MATERIAL PLANO -----
+// 1- plano
 const torusFlat = new THREE.Mesh(
   geometry,
-  new THREE.MeshStandardMaterial({ color: 0xff0000 }) // rojo sólido
+  new THREE.MeshStandardMaterial({ color: 0xdda0dd }) 
 );
 torusFlat.position.x = -4;
 scene.add(torusFlat);
 
-// ----- 2. MATERIAL CON TEXTURA DIFUSA -----
+// 2- textura difusa
 const textureLoader = new THREE.TextureLoader();
 const diffuseTexture = textureLoader.load('./assets/img/img1.jpg'); 
 const torusDiffuse = new THREE.Mesh(
@@ -39,21 +39,25 @@ const torusDiffuse = new THREE.Mesh(
 torusDiffuse.position.x = 0;
 scene.add(torusDiffuse);
 
-// ----- 3. MATERIAL CON RELIEVE (normal map) -----
-const normalTexture = textureLoader.load('./assets/img/img2.jpg'); // textura en escala de grises o mapa normal
+
+// 3- relieve con normal map
+const diffuseTexture2 = textureLoader.load('./assets/img/img2.jpg'); 
+const normalTexture = textureLoader.load('./assets/img/img2.jpg'); 
+
 const torusNormal = new THREE.Mesh(
   geometry,
   new THREE.MeshStandardMaterial({
-    map: diffuseTexture2,
-    normalMap: normalTexture, // aquí simula rugosidad
+    map: diffuseTexture2,     
+    normalMap: normalTexture, // se aplica relieve
     roughness: 0.8,
     metalness: 0.2,
   })
 );
+
 torusNormal.position.x = 4;
 scene.add(torusNormal);
 
-// ----- LUCES -----
+// luces
 const ambientLight = new THREE.AmbientLight(0x404040, 1);
 scene.add(ambientLight);
 
@@ -61,7 +65,7 @@ const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
 directionalLight.position.set(5, 5, 5);
 scene.add(directionalLight);
 
-// ----- ANIMACIÓN -----
+// animacion
 function animate() {
   torusFlat.rotation.y += 0.01;
   torusDiffuse.rotation.y += 0.01;
@@ -72,7 +76,7 @@ function animate() {
 }
 renderer.setAnimationLoop(animate);
 
-// ----- RESIZE -----
+// resize
 window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
   camera.aspect = window.innerWidth / window.innerHeight;
